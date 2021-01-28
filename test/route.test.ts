@@ -20,6 +20,7 @@ describe('Route', () => {
   it('can have a token as both input and output', () => {
     const route = new Route([pair_0_weth, pair_0_1, pair_1_weth], weth)
     expect(route.pairs).toEqual([pair_0_weth, pair_0_1, pair_1_weth])
+    expect(route.path).toEqual([weth, token0, token1, weth])
     expect(route.input).toEqual(weth)
     expect(route.output).toEqual(weth)
   })
@@ -27,6 +28,7 @@ describe('Route', () => {
   it('supports ether input', () => {
     const route = new Route([pair_0_weth], ETHER)
     expect(route.pairs).toEqual([pair_0_weth])
+    expect(route.path).toEqual([weth, token0])
     expect(route.input).toEqual(ETHER)
     expect(route.output).toEqual(token0)
   })
@@ -34,6 +36,7 @@ describe('Route', () => {
   it('supports ether output', () => {
     const route = new Route([pair_0_weth], token0, ETHER)
     expect(route.pairs).toEqual([pair_0_weth])
+    expect(route.path).toEqual([token0, weth])
     expect(route.input).toEqual(token0)
     expect(route.output).toEqual(ETHER)
   })
